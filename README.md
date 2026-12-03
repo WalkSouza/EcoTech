@@ -1,4 +1,3 @@
-
 # EcoTech ♻️
 
 ### Gestão Inteligente de Resíduos Eletrônicos

@@ -1,6 +1,6 @@
-
 package com.ecotech.app.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -31,20 +31,12 @@ public class EquipamentosActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_equipamentos);
 
-        // Inicialização dos componentes
         listViewEquipamentos = findViewById(R.id.listViewEquipamentos);
         txtVazio = findViewById(R.id.txtVazio);
         btnNovoEquipamento = findViewById(R.id.btnNovoEquipamento);
 
-        // Inicialização do banco de dados
         equipamentoDAO = new EquipamentoDAO(this);
 
-        // Configuração do botão de cadastro
-        btnNovoEquipamento.setOnClickListener(v -> {
-            // A tela de cadastro será implementada na próxima etapa.
-        });
-
-        // Configuração da lista
         listaEquipamentos = new ArrayList<>();
 
         adapter = new ArrayAdapter<>(
@@ -54,9 +46,17 @@ public class EquipamentosActivity extends AppCompatActivity {
         );
 
         listViewEquipamentos.setAdapter(adapter);
+
+        btnNovoEquipamento.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    EquipamentosActivity.this,
+                    CadastroEquipamentoActivity.class
+            );
+
+            startActivity(intent);
+        });
     }
 
-    // Carrega os equipamentos cadastrados no SQLite
     private void carregarEquipamentos() {
 
         listaEquipamentos.clear();
@@ -84,7 +84,6 @@ public class EquipamentosActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
-
         if (equipamentoDAO != null) {
             equipamentoDAO.close();
         }

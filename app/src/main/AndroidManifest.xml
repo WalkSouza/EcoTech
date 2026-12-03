@@ -12,12 +12,14 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.EcoTech">
 
-        <!-- Tela de gerenciamento de equipamentos -->
+        <activity
+            android:name=".activities.CadastroEquipamentoActivity"
+            android:exported="false" />
+
         <activity
             android:name=".activities.EquipamentosActivity"
             android:exported="false" />
 
-        <!-- Tela principal -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
