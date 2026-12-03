@@ -3,7 +3,6 @@ package com.ecotech.app.activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -13,6 +12,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.ecotech.app.R;
+import com.ecotech.app.adapters.EquipamentoAdapter;
 import com.ecotech.app.database.EquipamentoDAO;
 import com.ecotech.app.models.Equipamento;
 
@@ -26,7 +26,7 @@ public class EquipamentosActivity extends AppCompatActivity {
 
     private EquipamentoDAO equipamentoDAO;
     private ArrayList<Equipamento> listaEquipamentos;
-    private ArrayAdapter<Equipamento> adapter;
+    private EquipamentoAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,12 +40,7 @@ public class EquipamentosActivity extends AppCompatActivity {
         equipamentoDAO = new EquipamentoDAO(this);
         listaEquipamentos = new ArrayList<>();
 
-        adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_list_item_1,
-                listaEquipamentos
-        );
-
+        adapter = new EquipamentoAdapter(this, listaEquipamentos);
         listViewEquipamentos.setAdapter(adapter);
 
         btnNovoEquipamento.setOnClickListener(v -> {
@@ -53,29 +48,36 @@ public class EquipamentosActivity extends AppCompatActivity {
                     EquipamentosActivity.this,
                     CadastroEquipamentoActivity.class
             );
-
             startActivity(intent);
         });
 
         // Toque simples: editar equipamento
-        listViewEquipamentos.setOnItemClickListener((parent, view, position, id) -> {
+        listViewEquipamentos.setOnItemClickListener(
+                (parent, view, position, id) -> {
 
-            Equipamento equipamento = listaEquipamentos.get(position);
+                    Equipamento equipamento =
+                            listaEquipamentos.get(position);
 
-            Intent intent = new Intent(
-                    EquipamentosActivity.this,
-                    CadastroEquipamentoActivity.class
-            );
+                    Intent intent = new Intent(
+                            EquipamentosActivity.this,
+                            CadastroEquipamentoActivity.class
+                    );
 
-            intent.putExtra("equipamento_id", equipamento.getId());
-            startActivity(intent);
-        });
+                    intent.putExtra(
+                            "equipamento_id",
+                            equipamento.getId()
+                    );
 
-        // Toque prolongado: excluir equipamento
+                    startActivity(intent);
+                }
+        );
+
+        // Toque longo: excluir equipamento
         listViewEquipamentos.setOnItemLongClickListener(
                 (parent, view, position, id) -> {
 
-                    Equipamento equipamento = listaEquipamentos.get(position);
+                    Equipamento equipamento =
+                            listaEquipamentos.get(position);
 
                     confirmarExclusao(equipamento);
 
@@ -87,7 +89,9 @@ public class EquipamentosActivity extends AppCompatActivity {
     private void carregarEquipamentos() {
 
         listaEquipamentos.clear();
-        listaEquipamentos.addAll(equipamentoDAO.listarEquipamentos());
+        listaEquipamentos.addAll(
+                equipamentoDAO.listarEquipamentos()
+        );
 
         adapter.notifyDataSetChanged();
 
