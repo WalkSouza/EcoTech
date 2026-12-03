@@ -7,7 +7,9 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.ecotech.app.R;
@@ -36,7 +38,6 @@ public class EquipamentosActivity extends AppCompatActivity {
         btnNovoEquipamento = findViewById(R.id.btnNovoEquipamento);
 
         equipamentoDAO = new EquipamentoDAO(this);
-
         listaEquipamentos = new ArrayList<>();
 
         adapter = new ArrayAdapter<>(
@@ -55,6 +56,32 @@ public class EquipamentosActivity extends AppCompatActivity {
 
             startActivity(intent);
         });
+
+        // Toque simples: editar equipamento
+        listViewEquipamentos.setOnItemClickListener((parent, view, position, id) -> {
+
+            Equipamento equipamento = listaEquipamentos.get(position);
+
+            Intent intent = new Intent(
+                    EquipamentosActivity.this,
+                    CadastroEquipamentoActivity.class
+            );
+
+            intent.putExtra("equipamento_id", equipamento.getId());
+            startActivity(intent);
+        });
+
+        // Toque prolongado: excluir equipamento
+        listViewEquipamentos.setOnItemLongClickListener(
+                (parent, view, position, id) -> {
+
+                    Equipamento equipamento = listaEquipamentos.get(position);
+
+                    confirmarExclusao(equipamento);
+
+                    return true;
+                }
+        );
     }
 
     private void carregarEquipamentos() {
@@ -71,6 +98,41 @@ public class EquipamentosActivity extends AppCompatActivity {
             txtVazio.setVisibility(View.GONE);
             listViewEquipamentos.setVisibility(View.VISIBLE);
         }
+    }
+
+    private void confirmarExclusao(Equipamento equipamento) {
+
+        new AlertDialog.Builder(this)
+                .setTitle("Excluir equipamento")
+                .setMessage(
+                        "Deseja realmente excluir o equipamento \""
+                                + equipamento.getNome() + "\"?"
+                )
+                .setPositiveButton("Excluir", (dialog, which) -> {
+
+                    int resultado = equipamentoDAO.deletarEquipamento(
+                            equipamento.getId()
+                    );
+
+                    if (resultado > 0) {
+                        Toast.makeText(
+                                this,
+                                "Equipamento excluído com sucesso!",
+                                Toast.LENGTH_SHORT
+                        ).show();
+
+                        carregarEquipamentos();
+
+                    } else {
+                        Toast.makeText(
+                                this,
+                                "Não foi possível excluir o equipamento.",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    }
+                })
+                .setNegativeButton("Cancelar", null)
+                .show();
     }
 
     @Override
