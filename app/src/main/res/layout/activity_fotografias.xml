@@ -1,77 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/rootFotografias"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F8F4"
+    android:background="@color/eco_background"
     android:orientation="vertical"
     android:padding="16dp">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Fotografias"
-        android:textColor="#245C3A"
-        android:textSize="26sp"
-        android:textStyle="bold" />
+    <include layout="@layout/view_internal_header" />
+    <TextView style="@style/TextAppearance.EcoTech.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginBottom="14dp" android:text="Associe uma imagem a um equipamento, se desejar." />
 
-    <TextView
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:layout_marginBottom="8dp"
-        android:text="Associe a foto a um equipamento, se desejar."
-        android:textColor="#555555"
-        android:textSize="14sp" />
-
-    <Spinner
-        android:id="@+id/spinnerEquipamentoFoto"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:contentDescription="Equipamento associado à fotografia" />
+        android:layout_marginBottom="10dp"
+        app:cardBackgroundColor="@color/eco_surface"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/eco_outline"
+        app:strokeWidth="1dp">
+        <Spinner
+            android:id="@+id/spinnerEquipamentoFoto"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:contentDescription="Equipamento associado à fotografia"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp" />
+    </com.google.android.material.card.MaterialCardView>
 
     <Button
         android:id="@+id/btnTirarFoto"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:backgroundTint="#398653"
-        android:text="Tirar fotografia"
-        android:textAllCaps="false"
-        android:textColor="#FFFFFF" />
+        android:text="Tirar fotografia" />
 
-    <ImageView
-        android:id="@+id/imageFoto"
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
-        android:layout_height="210dp"
-        android:layout_marginTop="10dp"
-        android:background="#E1EAE2"
-        android:contentDescription="Pré-visualização da fotografia selecionada"
-        android:scaleType="centerCrop" />
+        android:layout_height="190dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="10dp"
+        app:cardBackgroundColor="@color/eco_surface"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/eco_outline"
+        app:strokeWidth="1dp">
+        <ImageView
+            android:id="@+id/imageFoto"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/eco_surface_muted"
+            android:contentDescription="Pré-visualização da fotografia selecionada"
+            android:scaleType="centerCrop" />
+    </com.google.android.material.card.MaterialCardView>
 
     <TextView
         android:id="@+id/txtInfoFoto"
+        style="@style/TextAppearance.EcoTech.Body"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="6dp"
-        android:text="As fotos recentes aparecerão aqui."
-        android:textColor="#555555"
-        android:textSize="13sp" />
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_status_panel"
+        android:padding="12dp"
+        android:text="As fotos recentes aparecerão aqui." />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Fotos recentes"
-        android:textColor="#245C3A"
-        android:textSize="16sp"
-        android:textStyle="bold" />
-
+    <TextView style="@style/TextAppearance.EcoTech.SectionTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Fotos recentes" />
     <ListView
         android:id="@+id/listaFotografias"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:clipToPadding="false"
+        android:divider="@color/eco_outline"
         android:dividerHeight="1dp" />
-
 </LinearLayout>

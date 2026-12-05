@@ -1,74 +1,114 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/rootLocalizacao"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F8F4"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:background="@color/eco_background"
+    android:fillViewport="true">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Localização GPS"
-        android:textColor="#245C3A"
-        android:textSize="26sp"
-        android:textStyle="bold" />
+        android:orientation="vertical"
+        android:padding="24dp">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Consulte sua posição atual e a precisão estimada pelo dispositivo."
-        android:textColor="#555555"
-        android:textSize="15sp" />
+        <include layout="@layout/view_internal_header" />
+        <TextView style="@style/TextAppearance.EcoTech.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Consulte sua posição atual e a precisão estimada pelo dispositivo." />
 
-    <TextView
-        android:id="@+id/txtStatusLocalizacao"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:padding="16dp"
-        android:background="#E1F0E4"
-        android:text="Toque no botão para buscar sua localização."
-        android:textColor="#245C3A"
-        android:textSize="16sp" />
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.EcoTech.TextInputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:endIconMode="dropdown_menu"
+            android:hint="Vincular a equipamento (opcional)">
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/autoEquipamentoLocalizacao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="false"
+                android:inputType="none"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-    <TextView
-        android:id="@+id/txtLatitude"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="18dp"
-        android:text="Latitude: —"
-        android:textColor="#203D2B"
-        android:textSize="18sp" />
+        <TextView
+            android:id="@+id/txtStatusLocalizacao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_status_panel"
+            android:padding="16dp"
+            android:text="Toque no botão para buscar sua localização."
+            android:textColor="@color/eco_primary"
+            android:textSize="15sp" />
 
-    <TextView
-        android:id="@+id/txtLongitude"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Longitude: —"
-        android:textColor="#203D2B"
-        android:textSize="18sp" />
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            app:cardBackgroundColor="@color/eco_surface"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/eco_outline"
+            app:strokeWidth="1dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+                <TextView android:id="@+id/txtLatitude" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Latitude: —" android:textColor="@color/eco_text_primary" android:textSize="18sp" android:textStyle="bold" />
+                <TextView android:id="@+id/txtLongitude" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Longitude: —" android:textColor="@color/eco_text_primary" android:textSize="18sp" android:textStyle="bold" />
+                <TextView android:id="@+id/txtPrecisao" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Precisão: —" android:textColor="@color/eco_secondary" android:textSize="15sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-    <TextView
-        android:id="@+id/txtPrecisao"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Precisão: —"
-        android:textColor="#203D2B"
-        android:textSize="18sp" />
+        <Button
+            android:id="@+id/btnBuscarLocalizacao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="Atualizar localização" />
 
-    <Button
-        android:id="@+id/btnBuscarLocalizacao"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:backgroundTint="#398653"
-        android:text="Buscar localização"
-        android:textAllCaps="false"
-        android:textColor="#FFFFFF" />
+        <Button
+            android:id="@+id/btnAbrirMapaLocalizacao"
+            style="@style/Widget.EcoTech.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:enabled="false"
+            android:text="Abrir no Google Maps" />
 
-</LinearLayout>
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:cardBackgroundColor="@color/eco_surface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/eco_outline"
+            app:strokeWidth="1dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                <TextView
+                    style="@style/TextAppearance.EcoTech.SectionTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Localizações anteriores" />
+                <TextView
+                    android:id="@+id/txtLocalizacoesVazias"
+                    style="@style/TextAppearance.EcoTech.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Nenhum registro para a seleção atual." />
+                <LinearLayout
+                    android:id="@+id/containerHistoricoLocalizacoes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</ScrollView>

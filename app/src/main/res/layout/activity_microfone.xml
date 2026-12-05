@@ -1,69 +1,101 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/rootMicrofone"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F8F4"
-    android:orientation="vertical"
-    android:padding="16dp">
-
-    <TextView
+    android:background="@color/eco_background"
+    android:fillViewport="true">
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Gravação de áudio"
-        android:textColor="#245C3A"
-        android:textSize="26sp"
-        android:textStyle="bold" />
+        android:orientation="vertical"
+        android:padding="24dp">
+        <include layout="@layout/view_internal_header" />
+        <TextView style="@style/TextAppearance.EcoTech.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Grave uma observação e reproduza o áudio neste dispositivo." />
+        <TextView
+            android:id="@+id/txtContextoAudio"
+            style="@style/TextAppearance.EcoTech.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_status_panel"
+            android:padding="12dp"
+            android:visibility="gone" />
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.EcoTech.TextInputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            app:endIconMode="dropdown_menu"
+            android:hint="Equipamento da próxima gravação">
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/autoEquipamentoAudio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="false"
+                android:inputType="none"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView
+            android:id="@+id/txtStatusMicrofone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/bg_status_panel"
+            android:padding="18dp"
+            android:text="Nenhuma gravação nova. Toque em Iniciar gravação para começar."
+            android:textColor="@color/eco_primary"
+            android:textSize="15sp" />
+        <Button
+            android:id="@+id/btnIniciarGravacao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:text="Iniciar gravação" />
+        <Button
+            android:id="@+id/btnPararGravacao"
+            style="@style/Widget.EcoTech.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:enabled="false"
+            android:text="Parar e salvar" />
+        <Button
+            android:id="@+id/btnReproduzirGravacao"
+            style="@style/Widget.EcoTech.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:enabled="false"
+            android:text="Reproduzir gravação" />
+        <Button
+            android:id="@+id/btnPararReproducao"
+            style="@style/Widget.EcoTech.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:enabled="false"
+            android:text="Interromper reprodução" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Grave uma observação de áudio e reproduza a gravação neste dispositivo."
-        android:textColor="#555555"
-        android:textSize="15sp" />
-
-    <TextView
-        android:id="@+id/txtStatusMicrofone"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:padding="16dp"
-        android:background="#E1F0E4"
-        android:text="Nenhuma gravação nova. Toque em Iniciar gravação para começar."
-        android:textColor="#245C3A"
-        android:textSize="16sp" />
-
-    <Button
-        android:id="@+id/btnIniciarGravacao"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:backgroundTint="#398653"
-        android:text="Iniciar gravação"
-        android:textAllCaps="false"
-        android:textColor="#FFFFFF" />
-
-    <Button
-        android:id="@+id/btnPararGravacao"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:backgroundTint="#A84343"
-        android:enabled="false"
-        android:text="Parar e salvar"
-        android:textAllCaps="false"
-        android:textColor="#FFFFFF" />
-
-    <Button
-        android:id="@+id/btnReproduzirGravacao"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:backgroundTint="#547B9A"
-        android:enabled="false"
-        android:text="Reproduzir gravação"
-        android:textAllCaps="false"
-        android:textColor="#FFFFFF" />
-
-</LinearLayout>
+        <TextView
+            style="@style/TextAppearance.EcoTech.SectionTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:layout_marginBottom="8dp"
+            android:text="Gravações salvas" />
+        <TextView
+            android:id="@+id/txtListaAudiosVazia"
+            style="@style/TextAppearance.EcoTech.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nenhuma gravação encontrada." />
+        <LinearLayout
+            android:id="@+id/containerGravacoes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </LinearLayout>
+</ScrollView>

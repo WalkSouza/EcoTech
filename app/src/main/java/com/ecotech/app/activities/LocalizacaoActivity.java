@@ -11,20 +11,29 @@ import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
 import android.content.Intent;
+import android.net.Uri;
 import android.widget.Button;
+import android.widget.ArrayAdapter;
+import android.widget.LinearLayout;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.ecotech.app.R;
+import com.ecotech.app.database.EquipamentoDAO;
+import com.ecotech.app.models.Equipamento;
+import com.ecotech.app.models.LocalizacaoEquipamento;
+import com.ecotech.app.navigation.InternalHeader;
+import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.Locale;
 
 public class LocalizacaoActivity extends AppCompatActivity implements LocationListener {
@@ -37,7 +46,15 @@ public class LocalizacaoActivity extends AppCompatActivity implements LocationLi
     private TextView txtLongitude;
     private TextView txtPrecisao;
     private Button btnBuscar;
+    private Button btnAbrirMapa;
+    private MaterialAutoCompleteTextView autoEquipamento;
+    private TextView txtHistoricoVazio;
+    private LinearLayout containerHistorico;
     private LocationManager locationManager;
+    private EquipamentoDAO equipamentoDAO;
+    private final ArrayList<Equipamento> equipamentos = new ArrayList<>();
+    private Long equipamentoSelecionadoId;
+    private Location ultimaLocalizacao;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean buscando;
 
@@ -51,25 +68,62 @@ public class LocalizacaoActivity extends AppCompatActivity implements LocationLi
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_localizacao);
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.rootLocalizacao), (view, insets) -> {
-            Insets barras = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            int padding = (int) (16 * getResources().getDisplayMetrics().density + 0.5f);
-            view.setPadding(padding + barras.left, padding + barras.top,
-                    padding + barras.right, padding + barras.bottom);
-            return insets;
-        });
+        InternalHeader.configurar(this, "Localização e mapas");
 
         txtStatus = findViewById(R.id.txtStatusLocalizacao);
         txtLatitude = findViewById(R.id.txtLatitude);
         txtLongitude = findViewById(R.id.txtLongitude);
         txtPrecisao = findViewById(R.id.txtPrecisao);
         btnBuscar = findViewById(R.id.btnBuscarLocalizacao);
+        btnAbrirMapa = findViewById(R.id.btnAbrirMapaLocalizacao);
+        autoEquipamento = findViewById(R.id.autoEquipamentoLocalizacao);
+        txtHistoricoVazio = findViewById(R.id.txtLocalizacoesVazias);
+        containerHistorico = findViewById(R.id.containerHistoricoLocalizacoes);
         locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
+        equipamentoDAO = new EquipamentoDAO(this);
+
+        carregarEquipamentos();
+        autoEquipamento.setOnClickListener(view -> autoEquipamento.showDropDown());
+        autoEquipamento.setOnItemClickListener((parent, view, position, id) -> {
+            equipamentoSelecionadoId = position == 0 ? null : equipamentos.get(position - 1).getId();
+            atualizarHistorico();
+        });
 
         btnBuscar.setOnClickListener(view -> verificarPermissaoEBuscar());
+        btnAbrirMapa.setOnClickListener(view -> abrirNoGoogleMaps());
+    }
+
+    private void carregarEquipamentos() {
+        equipamentos.clear();
+        equipamentos.addAll(equipamentoDAO.listarEquipamentos());
+        ArrayList<String> opcoes = new ArrayList<>();
+        opcoes.add("Sem equipamento associado — somente posição atual");
+        for (Equipamento equipamento : equipamentos) {
+            opcoes.add(equipamento.getNome() + " · " + equipamento.getCategoria());
+        }
+        autoEquipamento.setAdapter(new ArrayAdapter<>(this,
+                android.R.layout.simple_list_item_1, opcoes));
+        autoEquipamento.setText(opcoes.get(0), false);
+        atualizarHistorico();
+    }
+
+    private void atualizarHistorico() {
+        ArrayList<LocalizacaoEquipamento> localizacoes =
+                equipamentoDAO.listarLocalizacoes(equipamentoSelecionadoId);
+        containerHistorico.removeAllViews();
+        txtHistoricoVazio.setVisibility(localizacoes.isEmpty() ? TextView.VISIBLE : TextView.GONE);
+        for (LocalizacaoEquipamento localizacao : localizacoes) {
+            TextView item = new TextView(this);
+            item.setText(String.format(Locale.getDefault(),
+                    "%.6f, %.6f · precisão %.1f m\n%s",
+                    localizacao.getLatitude(), localizacao.getLongitude(),
+                    localizacao.getPrecisao(), localizacao.getDataRegistro()));
+            item.setTextColor(getColor(R.color.eco_text_primary));
+            item.setTextSize(14);
+            item.setPadding(dp(12), dp(10), dp(12), dp(10));
+            containerHistorico.addView(item);
+        }
     }
 
     private void verificarPermissaoEBuscar() {
@@ -147,10 +201,53 @@ public class LocalizacaoActivity extends AppCompatActivity implements LocationLi
 
     private void exibirLocalizacao(Location location) {
         pararBusca();
+        ultimaLocalizacao = location;
+        btnAbrirMapa.setEnabled(true);
         txtLatitude.setText(String.format(Locale.getDefault(), "Latitude: %.6f", location.getLatitude()));
         txtLongitude.setText(String.format(Locale.getDefault(), "Longitude: %.6f", location.getLongitude()));
         txtPrecisao.setText(String.format(Locale.getDefault(), "Precisão: %.1f m", location.getAccuracy()));
         txtStatus.setText("Localização atualizada.");
+        String data = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.getDefault())
+                .format(new Date(location.getTime()));
+        try {
+            long id = equipamentoDAO.salvarLocalizacao(equipamentoSelecionadoId,
+                    location.getLatitude(), location.getLongitude(), location.getAccuracy(), data);
+            if (id > 0) {
+                txtStatus.setText(equipamentoSelecionadoId == null
+                        ? "Posição atual salva sem vínculo com equipamento."
+                        : "Localização salva para o equipamento selecionado.");
+                atualizarHistorico();
+            } else {
+                txtStatus.setText("Localização obtida, mas não foi possível salvar o registro.");
+            }
+        } catch (RuntimeException e) {
+            txtStatus.setText("Localização obtida, mas ocorreu um erro ao salvar o registro.");
+        }
+    }
+
+    private void abrirNoGoogleMaps() {
+        if (ultimaLocalizacao == null) return;
+        Uri uri = Uri.parse("geo:" + ultimaLocalizacao.getLatitude() + ","
+                + ultimaLocalizacao.getLongitude() + "?q="
+                + ultimaLocalizacao.getLatitude() + "," + ultimaLocalizacao.getLongitude());
+        Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+        intent.setPackage("com.google.android.apps.maps");
+        try {
+            startActivity(intent);
+        } catch (android.content.ActivityNotFoundException e) {
+            try {
+                startActivity(Intent.createChooser(new Intent(Intent.ACTION_VIEW, uri),
+                        "Abrir localização"));
+            } catch (android.content.ActivityNotFoundException semMapa) {
+                new AlertDialog.Builder(this).setMessage(
+                        "Nenhum aplicativo de mapas está disponível neste dispositivo.")
+                        .setPositiveButton("OK", null).show();
+            }
+        }
+    }
+
+    private int dp(int valor) {
+        return (int) (valor * getResources().getDisplayMetrics().density + 0.5f);
     }
 
     private void pararBusca() {
@@ -169,6 +266,7 @@ public class LocalizacaoActivity extends AppCompatActivity implements LocationLi
     @Override
     protected void onDestroy() {
         pararBusca();
+        if (equipamentoDAO != null) equipamentoDAO.close();
         super.onDestroy();
     }
 }

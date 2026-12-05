@@ -1,64 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/rootGiroscopio"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F8F4"
-    android:orientation="vertical"
-    android:padding="16dp">
-
-    <TextView
+    android:background="@color/eco_background"
+    android:fillViewport="true">
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Giroscópio"
-        android:textColor="#245C3A"
-        android:textSize="26sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Movimente o dispositivo para acompanhar a velocidade de rotação nos três eixos."
-        android:textColor="#555555"
-        android:textSize="15sp" />
-
-    <TextView
-        android:id="@+id/txtStatusGiroscopio"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:background="#E1F0E4"
-        android:padding="16dp"
-        android:text="Verificando o sensor…"
-        android:textColor="#245C3A"
-        android:textSize="16sp" />
-
-    <TextView
-        android:id="@+id/txtEixoX"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="Eixo X: — rad/s"
-        android:textColor="#203D2B"
-        android:textSize="20sp" />
-
-    <TextView
-        android:id="@+id/txtEixoY"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
-        android:text="Eixo Y: — rad/s"
-        android:textColor="#203D2B"
-        android:textSize="20sp" />
-
-    <TextView
-        android:id="@+id/txtEixoZ"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
-        android:text="Eixo Z: — rad/s"
-        android:textColor="#203D2B"
-        android:textSize="20sp" />
-
-</LinearLayout>
+        android:orientation="vertical"
+        android:padding="24dp">
+        <include layout="@layout/view_internal_header" />
+        <TextView style="@style/TextAppearance.EcoTech.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Movimente o dispositivo para acompanhar a rotação nos três eixos." />
+        <TextView
+            android:id="@+id/txtStatusGiroscopio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_status_panel"
+            android:padding="16dp"
+            android:text="Verificando o sensor…"
+            android:textColor="@color/eco_primary"
+            android:textSize="15sp" />
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            app:cardBackgroundColor="@color/eco_surface"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/eco_outline"
+            app:strokeWidth="1dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+                <TextView android:id="@+id/txtEixoX" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Eixo X: — rad/s" android:textColor="@color/eco_text_primary" android:textSize="18sp" android:textStyle="bold" />
+                <TextView android:id="@+id/txtEixoY" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Eixo Y: — rad/s" android:textColor="@color/eco_text_primary" android:textSize="18sp" android:textStyle="bold" />
+                <TextView android:id="@+id/txtEixoZ" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Eixo Z: — rad/s" android:textColor="@color/eco_text_primary" android:textSize="18sp" android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</ScrollView>

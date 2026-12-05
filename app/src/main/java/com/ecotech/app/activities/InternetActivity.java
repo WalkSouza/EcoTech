@@ -15,13 +15,10 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.ecotech.app.R;
+import com.ecotech.app.navigation.InternalHeader;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -61,14 +58,8 @@ public class InternetActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_internet);
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.rootInternet), (view, insets) -> {
-            Insets barras = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            view.setPadding(barras.left, barras.top, barras.right, barras.bottom);
-            return insets;
-        });
+        InternalHeader.configurar(this, "Conexão e dados online");
 
         progresso = findViewById(R.id.progressoInternet);
         txtStatus = findViewById(R.id.txtStatusInternet);

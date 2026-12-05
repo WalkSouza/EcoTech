@@ -8,13 +8,10 @@ import android.hardware.SensorManager;
 import android.os.Bundle;
 import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.ecotech.app.R;
+import com.ecotech.app.navigation.InternalHeader;
 
 import java.util.Locale;
 
@@ -31,16 +28,8 @@ public class GiroscopioActivity extends AppCompatActivity implements SensorEvent
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_giroscopio);
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.rootGiroscopio), (view, insets) -> {
-            Insets barras = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            int padding = (int) (16 * getResources().getDisplayMetrics().density + 0.5f);
-            view.setPadding(padding + barras.left, padding + barras.top,
-                    padding + barras.right, padding + barras.bottom);
-            return insets;
-        });
+        InternalHeader.configurar(this, "Sensores do dispositivo");
 
         txtStatus = findViewById(R.id.txtStatusGiroscopio);
         txtEixoX = findViewById(R.id.txtEixoX);

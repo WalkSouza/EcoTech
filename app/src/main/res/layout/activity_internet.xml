@@ -1,33 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/rootInternet"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F8F4"
+    android:background="@color/eco_background"
     android:fillViewport="true">
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="EcoTech na Internet"
-            android:textColor="#245C3A"
-            android:textSize="26sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Informações públicas do repositório no GitHub."
-            android:textColor="#555555"
-            android:textSize="15sp" />
-
+        android:padding="24dp">
+        <include layout="@layout/view_internal_header" />
+        <TextView style="@style/TextAppearance.EcoTech.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Informações públicas do repositório no GitHub." />
         <ProgressBar
             android:id="@+id/progressoInternet"
             style="?android:attr/progressBarStyleHorizontal"
@@ -36,93 +21,48 @@
             android:layout_marginTop="20dp"
             android:indeterminate="true"
             android:visibility="gone" />
-
         <TextView
             android:id="@+id/txtStatusInternet"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:background="#E1F0E4"
-            android:padding="14dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_status_panel"
+            android:padding="16dp"
             android:text="Toque em Atualizar para consultar o GitHub."
-            android:textColor="#245C3A"
+            android:textColor="@color/eco_primary"
             android:textSize="15sp" />
-
-        <TextView
-            android:id="@+id/txtNomeRepositorio"
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
-            android:text="Repositório: —"
-            android:textColor="#203D2B"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/txtDescricaoRepositorio"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Descrição: —"
-            android:textColor="#555555"
-            android:textSize="16sp" />
-
-        <TextView
-            android:id="@+id/txtEstrelas"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:text="Estrelas: —"
-            android:textColor="#203D2B"
-            android:textSize="16sp" />
-
-        <TextView
-            android:id="@+id/txtForks"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Forks: —"
-            android:textColor="#203D2B"
-            android:textSize="16sp" />
-
-        <TextView
-            android:id="@+id/txtAtualizacaoRepositorio"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Última atualização: —"
-            android:textColor="#203D2B"
-            android:textSize="16sp" />
-
-        <TextView
-            android:id="@+id/txtLinkRepositorio"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="https://github.com/WalkSouza/EcoTech"
-            android:textColor="#237A45"
-            android:textSize="14sp" />
-
-        <Button
-            android:id="@+id/btnAbrirRepositorio"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:backgroundTint="#547B9A"
-            android:enabled="false"
-            android:text="Abrir repositório"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF" />
-
+            app:cardBackgroundColor="@color/eco_surface"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/eco_outline"
+            app:strokeWidth="1dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+                <TextView android:id="@+id/txtNomeRepositorio" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Repositório: —" android:textColor="@color/eco_primary" android:textSize="20sp" android:textStyle="bold" />
+                <TextView android:id="@+id/txtDescricaoRepositorio" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Descrição: —" android:textColor="@color/eco_text_secondary" android:textSize="15sp" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="16dp" android:layout_marginBottom="14dp" android:background="@color/eco_outline" />
+                <TextView android:id="@+id/txtEstrelas" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Estrelas: —" android:textColor="@color/eco_text_primary" android:textSize="15sp" />
+                <TextView android:id="@+id/txtForks" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Forks: —" android:textColor="@color/eco_text_primary" android:textSize="15sp" />
+                <TextView android:id="@+id/txtAtualizacaoRepositorio" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Última atualização: —" android:textColor="@color/eco_text_secondary" android:textSize="14sp" />
+                <TextView android:id="@+id/txtLinkRepositorio" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="https://github.com/WalkSouza/EcoTech" android:textColor="@color/eco_secondary" android:textSize="14sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
         <Button
             android:id="@+id/btnAtualizarRepositorio"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:backgroundTint="#398653"
-            android:text="Atualizar dados"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF" />
-
+            android:layout_marginTop="18dp"
+            android:text="Atualizar dados" />
+        <Button
+            android:id="@+id/btnAbrirRepositorio"
+            style="@style/Widget.EcoTech.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:enabled="false"
+            android:text="Abrir repositório" />
     </LinearLayout>
 </ScrollView>

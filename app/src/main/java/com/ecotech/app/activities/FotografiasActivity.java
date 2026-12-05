@@ -19,7 +19,6 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -28,14 +27,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.ecotech.app.R;
 import com.ecotech.app.database.EquipamentoDAO;
 import com.ecotech.app.models.Equipamento;
 import com.ecotech.app.models.Fotografia;
+import com.ecotech.app.navigation.InternalHeader;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -62,31 +59,15 @@ public class FotografiasActivity extends AppCompatActivity {
     private ArrayList<Fotografia> fotografias = new ArrayList<>();
     private File fotografiaPendente;
     private Long equipamentoSelecionadoId;
+    private Long equipamentoForcadoId;
+    private Long fotografiaInicialId;
     private ActivityResultLauncher<Intent> cameraLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_fotografias);
-
-        ViewCompat.setOnApplyWindowInsetsListener(
-                findViewById(R.id.rootFotografias),
-                (view, windowInsets) -> {
-                    Insets barras = windowInsets.getInsets(
-                            WindowInsetsCompat.Type.systemBars()
-                    );
-                    int padding = (int) (16 * getResources()
-                            .getDisplayMetrics().density + 0.5f);
-                    view.setPadding(
-                            padding + barras.left,
-                            padding + barras.top,
-                            padding + barras.right,
-                            padding + barras.bottom
-                    );
-                    return windowInsets;
-                }
-        );
+        InternalHeader.configurar(this, "Fotografias dos equipamentos");
 
         cameraLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
@@ -100,6 +81,15 @@ public class FotografiasActivity extends AppCompatActivity {
         btnTirarFoto = findViewById(R.id.btnTirarFoto);
 
         equipamentoDAO = new EquipamentoDAO(this);
+        long idEquipamentoIntent = getIntent().getLongExtra("equipamento_id", -1L);
+        if (idEquipamentoIntent > 0) {
+            equipamentoForcadoId = idEquipamentoIntent;
+            equipamentoSelecionadoId = equipamentoForcadoId;
+        }
+        long idFotografiaIntent = getIntent().getLongExtra("fotografia_id", -1L);
+        if (idFotografiaIntent > 0) {
+            fotografiaInicialId = idFotografiaIntent;
+        }
         if (savedInstanceState != null) {
             String caminhoPendente = savedInstanceState.getString(
                     ESTADO_FOTO_PENDENTE
@@ -123,6 +113,12 @@ public class FotografiasActivity extends AppCompatActivity {
                 exibirFotografia(fotografias.get(position));
             }
         });
+        listaFotografias.setOnItemLongClickListener((parent, view, position, id) -> {
+            if (position >= 0 && position < fotografias.size()) {
+                confirmarExclusao(fotografias.get(position));
+            }
+            return true;
+        });
     }
 
     private void carregarEquipamentos() {
@@ -142,6 +138,7 @@ public class FotografiasActivity extends AppCompatActivity {
                 android.R.layout.simple_spinner_dropdown_item
         );
         spinnerEquipamento.setAdapter(adapter);
+        spinnerEquipamento.setEnabled(equipamentoForcadoId == null);
         spinnerEquipamento.setOnItemSelectedListener(
                 new android.widget.AdapterView.OnItemSelectedListener() {
                     @Override
@@ -395,7 +392,9 @@ public class FotografiasActivity extends AppCompatActivity {
     private void carregarFotografias() {
         boolean erroAoCarregar = false;
         try {
-            fotografias = equipamentoDAO.listarFotografias();
+            fotografias = equipamentoForcadoId == null
+                    ? equipamentoDAO.listarFotografias()
+                    : equipamentoDAO.listarFotografiasDoEquipamento(equipamentoForcadoId);
         } catch (RuntimeException e) {
             fotografias = new ArrayList<>();
             erroAoCarregar = true;
@@ -417,7 +416,47 @@ public class FotografiasActivity extends AppCompatActivity {
             imageFoto.setImageDrawable(null);
             txtInfoFoto.setText("As fotos recentes aparecerão aqui.");
         } else {
-            exibirFotografia(fotografias.get(0));
+            Fotografia inicial = null;
+            if (fotografiaInicialId != null) {
+                for (Fotografia fotografia : fotografias) {
+                    if (fotografia.getId() == fotografiaInicialId) {
+                        inicial = fotografia;
+                        break;
+                    }
+                }
+                fotografiaInicialId = null;
+            }
+            exibirFotografia(inicial == null ? fotografias.get(0) : inicial);
+        }
+    }
+
+    private void confirmarExclusao(Fotografia fotografia) {
+        new AlertDialog.Builder(this)
+                .setTitle("Excluir fotografia")
+                .setMessage("Excluir a fotografia de " + fotografia.getDataCaptura() + "?")
+                .setPositiveButton("Excluir", (dialog, which) -> excluirFotografia(fotografia))
+                .setNegativeButton("Cancelar", null)
+                .show();
+    }
+
+    private void excluirFotografia(Fotografia fotografia) {
+        File arquivo = new File(fotografia.getCaminho());
+        if (arquivo.exists() && !arquivo.delete()) {
+            Toast.makeText(this, "Não foi possível remover o arquivo da fotografia.",
+                    Toast.LENGTH_LONG).show();
+            return;
+        }
+        try {
+            if (equipamentoDAO.deletarFotografia(fotografia.getId()) == 1) {
+                Toast.makeText(this, "Fotografia excluída.", Toast.LENGTH_SHORT).show();
+                carregarFotografias();
+            } else {
+                Toast.makeText(this, "O registro da fotografia não foi encontrado.",
+                        Toast.LENGTH_LONG).show();
+            }
+        } catch (RuntimeException e) {
+            Toast.makeText(this, "Não foi possível atualizar o histórico de fotografias.",
+                    Toast.LENGTH_LONG).show();
         }
     }
 
