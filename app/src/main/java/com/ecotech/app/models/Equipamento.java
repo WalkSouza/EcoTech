@@ -11,6 +11,7 @@ public class Equipamento implements Serializable {
     private String descricao;
     private int quantidade;
     private String estado;
+    private String situacao = "Aguardando avaliação";
     private String dataCadastro;
 
     public Equipamento() {
@@ -74,6 +75,14 @@ public class Equipamento implements Serializable {
 
     public void setEstado(String estado) {
         this.estado = estado;
+    }
+
+    public String getSituacao() {
+        return situacao;
+    }
+
+    public void setSituacao(String situacao) {
+        this.situacao = situacao;
     }
 
     public String getDataCadastro() {
