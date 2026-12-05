@@ -40,6 +40,10 @@
             android:name=".activities.MicrofoneActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".activities.GiroscopioActivity"
+            android:exported="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

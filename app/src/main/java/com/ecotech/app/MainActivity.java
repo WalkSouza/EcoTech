@@ -14,6 +14,7 @@ import com.ecotech.app.activities.EquipamentosActivity;
 import com.ecotech.app.activities.FotografiasActivity;
 import com.ecotech.app.activities.LocalizacaoActivity;
 import com.ecotech.app.activities.MicrofoneActivity;
+import com.ecotech.app.activities.GiroscopioActivity;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -72,6 +73,13 @@ public class MainActivity extends AppCompatActivity {
             startActivity(new Intent(
                     MainActivity.this,
                     MicrofoneActivity.class
+            ));
+        });
+
+        findViewById(R.id.cardGiroscopio).setOnClickListener(v -> {
+            startActivity(new Intent(
+                    MainActivity.this,
+                    GiroscopioActivity.class
             ));
         });
     }
