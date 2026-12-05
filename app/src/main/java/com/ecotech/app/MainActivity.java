@@ -11,6 +11,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.ecotech.app.activities.EquipamentosActivity;
+import com.ecotech.app.activities.FotografiasActivity;
+import com.ecotech.app.activities.LocalizacaoActivity;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -49,6 +51,20 @@ public class MainActivity extends AppCompatActivity {
             );
 
             startActivity(intent);
+        });
+
+        findViewById(R.id.cardFotografias).setOnClickListener(v -> {
+            startActivity(new Intent(
+                    MainActivity.this,
+                    FotografiasActivity.class
+            ));
+        });
+
+        findViewById(R.id.cardLocalizacao).setOnClickListener(v -> {
+            startActivity(new Intent(
+                    MainActivity.this,
+                    LocalizacaoActivity.class
+            ));
         });
     }
 }

@@ -145,6 +145,7 @@
                 </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardFotografias"
                     android:layout_width="0dp"
                     android:layout_height="145dp"
                     android:layout_weight="1"
@@ -196,6 +197,7 @@
                 android:layout_marginTop="16dp">
 
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardLocalizacao"
                     android:layout_width="0dp"
                     android:layout_height="145dp"
                     android:layout_weight="1"

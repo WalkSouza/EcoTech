@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootFotografias"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F8F4"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Fotografias"
+        android:textColor="#245C3A"
+        android:textSize="26sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="8dp"
+        android:text="Associe a foto a um equipamento, se desejar."
+        android:textColor="#555555"
+        android:textSize="14sp" />
+
+    <Spinner
+        android:id="@+id/spinnerEquipamentoFoto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:contentDescription="Equipamento associado à fotografia" />
+
+    <Button
+        android:id="@+id/btnTirarFoto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="#398653"
+        android:text="Tirar fotografia"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF" />
+
+    <ImageView
+        android:id="@+id/imageFoto"
+        android:layout_width="match_parent"
+        android:layout_height="210dp"
+        android:layout_marginTop="10dp"
+        android:background="#E1EAE2"
+        android:contentDescription="Pré-visualização da fotografia selecionada"
+        android:scaleType="centerCrop" />
+
+    <TextView
+        android:id="@+id/txtInfoFoto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="6dp"
+        android:text="As fotos recentes aparecerão aqui."
+        android:textColor="#555555"
+        android:textSize="13sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Fotos recentes"
+        android:textColor="#245C3A"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <ListView
+        android:id="@+id/listaFotografias"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:dividerHeight="1dp" />
+
+</LinearLayout>
