@@ -15,6 +15,7 @@ import com.ecotech.app.activities.FotografiasActivity;
 import com.ecotech.app.activities.LocalizacaoActivity;
 import com.ecotech.app.activities.MicrofoneActivity;
 import com.ecotech.app.activities.GiroscopioActivity;
+import com.ecotech.app.activities.InternetActivity;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -80,6 +81,13 @@ public class MainActivity extends AppCompatActivity {
             startActivity(new Intent(
                     MainActivity.this,
                     GiroscopioActivity.class
+            ));
+        });
+
+        findViewById(R.id.cardInternet).setOnClickListener(v -> {
+            startActivity(new Intent(
+                    MainActivity.this,
+                    InternetActivity.class
             ));
         });
     }

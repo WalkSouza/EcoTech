@@ -6,6 +6,8 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-feature
         android:name="android.hardware.camera.any"
         android:required="false" />
@@ -42,6 +44,10 @@
 
         <activity
             android:name=".activities.GiroscopioActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.InternetActivity"
             android:exported="false" />
 
         <provider
