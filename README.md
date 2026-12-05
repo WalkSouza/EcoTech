@@ -29,7 +29,6 @@ Aplicativo acadêmico Android para cadastro, avaliação e acompanhamento da des
 - [Áudio e observações](#-áudio-e-observações)
 - [Sensores do dispositivo](#-sensores-do-dispositivo)
 - [Conexão e dados online](#-conexão-e-dados-online)
-- [Privacidade e Armazenamento](#-privacidade-e-armazenamento)
 - [Organização do projeto](#-organização-do-projeto)
 - [Persistência local](#-persistência-local)
 - [Tecnologias e configuração](#-tecnologias-e-configuração)
