@@ -13,6 +13,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.ecotech.app.activities.EquipamentosActivity;
 import com.ecotech.app.activities.FotografiasActivity;
 import com.ecotech.app.activities.LocalizacaoActivity;
+import com.ecotech.app.activities.MicrofoneActivity;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -64,6 +65,13 @@ public class MainActivity extends AppCompatActivity {
             startActivity(new Intent(
                     MainActivity.this,
                     LocalizacaoActivity.class
+            ));
+        });
+
+        findViewById(R.id.cardMicrofone).setOnClickListener(v -> {
+            startActivity(new Intent(
+                    MainActivity.this,
+                    MicrofoneActivity.class
             ));
         });
     }
