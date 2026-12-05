@@ -31,6 +31,14 @@
             android:exported="false" />
 
         <activity
+            android:name=".activities.DetalhesEquipamentoActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.DestinacaoActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".activities.FotografiasActivity"
             android:exported="false" />
 
@@ -48,6 +56,10 @@
 
         <activity
             android:name=".activities.InternetActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.FerramentasActivity"
             android:exported="false" />
 
         <provider

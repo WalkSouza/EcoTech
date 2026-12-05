@@ -2,4 +2,15 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="eco_primary">#174C37</color>
+    <color name="eco_primary_container">#E5F0E9</color>
+    <color name="eco_secondary">#2F7554</color>
+    <color name="eco_background">#F5F7F5</color>
+    <color name="eco_surface">#FFFFFF</color>
+    <color name="eco_surface_muted">#EEF3EF</color>
+    <color name="eco_text_primary">#1B2D23</color>
+    <color name="eco_text_secondary">#65746B</color>
+    <color name="eco_outline">#DCE5DE</color>
+    <color name="eco_danger">#A0443D</color>
+    <color name="eco_danger_container">#F8EAE8</color>
 </resources>

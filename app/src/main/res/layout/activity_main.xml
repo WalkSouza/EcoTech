@@ -6,32 +6,33 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F8F5"
+    android:background="@color/eco_background"
     tools:context=".MainActivity">
 
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:clipToPadding="false"
         android:fillViewport="true"
-        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingStart="24dp"
+            android:paddingTop="28dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="28dp">
 
-            <!-- CABEÇALHO -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:paddingTop="12dp"
-                android:paddingBottom="24dp">
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -42,60 +43,58 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="EcoTech ♻"
-                        android:textColor="#237A45"
-                        android:textSize="28sp"
-                        android:textStyle="bold"/>
+                        android:letterSpacing="0.01"
+                        android:text="EcoTech"
+                        android:textColor="@color/eco_primary"
+                        android:textSize="32sp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="GESTÃO DE RESÍDUOS ELETRÔNICOS"
-                        android:textColor="#647568"
-                        android:textSize="10sp"
-                        android:letterSpacing="0.08"/>
-
+                        android:layout_marginTop="2dp"
+                        android:letterSpacing="0.08"
+                        android:text="GESTÃO RESPONSÁVEL DE ELETRÔNICOS"
+                        android:textColor="@color/eco_text_secondary"
+                        android:textSize="10sp" />
                 </LinearLayout>
 
-                <TextView
+                <ImageView
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:gravity="center"
-                    android:text="🌱"
-                    android:textSize="28sp"
-                    android:background="#E1F0E4"/>
-
+                    android:background="@drawable/bg_icon_container"
+                    android:contentDescription="EcoTech sustentável"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_destinacao" />
             </LinearLayout>
 
-            <!-- BOAS-VINDAS -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Olá! Bem-vindo ao EcoTech"
-                android:textColor="#203D2B"
-                android:textSize="22sp"
-                android:textStyle="bold"/>
+                android:layout_marginTop="36dp"
+                android:text="Olá!"
+                android:textColor="@color/eco_text_primary"
+                android:textSize="28sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="24dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="30dp"
                 android:text="Tecnologia e sustentabilidade em um só lugar."
-                android:textColor="#647568"
-                android:textSize="14sp"/>
+                android:textColor="@color/eco_text_secondary"
+                android:textSize="16sp" />
 
-            <!-- SEÇÃO PRINCIPAL -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
                 android:text="Gerenciamento"
-                android:textColor="#203D2B"
+                android:textColor="@color/eco_text_primary"
                 android:textSize="18sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="14dp"/>
+                android:textStyle="bold" />
 
-            <!-- PRIMEIRA LINHA -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -104,352 +103,103 @@
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardEquipamentos"
                     android:layout_width="0dp"
-                    android:layout_height="145dp"
+                    android:layout_height="156dp"
+                    android:layout_marginEnd="7dp"
                     android:layout_weight="1"
-                    android:layout_marginEnd="8dp"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="#FFFFFF">
-
+                    app:cardBackgroundColor="@color/eco_surface"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:rippleColor="@color/eco_primary_container"
+                    app:strokeColor="@color/eco_outline"
+                    app:strokeWidth="1dp">
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
+                        android:gravity="center_vertical"
                         android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center_vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="📦"
-                            android:textSize="30sp"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:text="Equipamentos"
-                            android:textColor="#237A45"
-                            android:textSize="15sp"
-                            android:textStyle="bold"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Cadastro e consulta"
-                            android:textColor="#647568"
-                            android:textSize="11sp"/>
-
+                        android:padding="16dp">
+                        <ImageView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_icon_container" android:contentDescription="" android:padding="12dp" android:src="@drawable/ic_equipamentos" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Equipamentos" android:textColor="@color/eco_text_primary" android:textSize="16sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Cadastro e consulta" android:textColor="@color/eco_text_secondary" android:textSize="12sp" />
                     </LinearLayout>
-
                 </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardFotografias"
                     android:layout_width="0dp"
-                    android:layout_height="145dp"
+                    android:layout_height="156dp"
+                    android:layout_marginStart="7dp"
                     android:layout_weight="1"
-                    android:layout_marginStart="8dp"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="#FFFFFF">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center_vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="📷"
-                            android:textSize="30sp"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:text="Fotografias"
-                            android:textColor="#237A45"
-                            android:textSize="15sp"
-                            android:textStyle="bold"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Registro visual"
-                            android:textColor="#647568"
-                            android:textSize="11sp"/>
-
+                    app:cardBackgroundColor="@color/eco_surface"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:rippleColor="@color/eco_primary_container"
+                    app:strokeColor="@color/eco_outline"
+                    app:strokeWidth="1dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="vertical" android:padding="16dp">
+                        <ImageView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_icon_container" android:contentDescription="" android:padding="12dp" android:src="@drawable/ic_fotografias" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Fotografias" android:textColor="@color/eco_text_primary" android:textSize="16sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Registro visual" android:textColor="@color/eco_text_secondary" android:textSize="12sp" />
                     </LinearLayout>
-
                 </com.google.android.material.card.MaterialCardView>
-
             </LinearLayout>
 
-            <!-- SEGUNDA LINHA -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="16dp">
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardLocalizacao"
-                    android:layout_width="0dp"
-                    android:layout_height="145dp"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="8dp"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="#FFFFFF">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center_vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="📍"
-                            android:textSize="30sp"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:text="Localização"
-                            android:textColor="#237A45"
-                            android:textSize="15sp"
-                            android:textStyle="bold"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Registro por GPS"
-                            android:textColor="#647568"
-                            android:textSize="11sp"/>
-
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="horizontal">
+                <com.google.android.material.card.MaterialCardView android:id="@+id/cardLocalizacao" android:layout_width="0dp" android:layout_height="156dp" android:layout_marginEnd="7dp" android:layout_weight="1" app:cardBackgroundColor="@color/eco_surface" app:cardCornerRadius="20dp" app:cardElevation="0dp" app:rippleColor="@color/eco_primary_container" app:strokeColor="@color/eco_outline" app:strokeWidth="1dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="vertical" android:padding="16dp">
+                        <ImageView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_icon_container" android:contentDescription="" android:padding="12dp" android:src="@drawable/ic_localizacao" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Localização" android:textColor="@color/eco_text_primary" android:textSize="16sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Registro por GPS" android:textColor="@color/eco_text_secondary" android:textSize="12sp" />
                     </LinearLayout>
-
                 </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="0dp"
-                    android:layout_height="145dp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="8dp"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="#FFFFFF">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center_vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="♻️"
-                            android:textSize="30sp"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:text="Destinação"
-                            android:textColor="#237A45"
-                            android:textSize="15sp"
-                            android:textStyle="bold"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Controle de reciclagem"
-                            android:textColor="#647568"
-                            android:textSize="11sp"/>
-
+                <com.google.android.material.card.MaterialCardView android:id="@+id/cardDestinacao" android:layout_width="0dp" android:layout_height="156dp" android:layout_marginStart="7dp" android:layout_weight="1" android:clickable="true" android:focusable="true" app:cardBackgroundColor="@color/eco_surface" app:cardCornerRadius="20dp" app:cardElevation="0dp" app:rippleColor="@color/eco_primary_container" app:strokeColor="@color/eco_outline" app:strokeWidth="1dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="vertical" android:padding="16dp">
+                        <ImageView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_icon_container" android:contentDescription="" android:padding="12dp" android:src="@drawable/ic_destinacao" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Destinação" android:textColor="@color/eco_text_primary" android:textSize="16sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Controle de reciclagem" android:textColor="@color/eco_text_secondary" android:textSize="12sp" />
                     </LinearLayout>
-
                 </com.google.android.material.card.MaterialCardView>
-
             </LinearLayout>
 
-            <!-- TERCEIRA LINHA -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="16dp">
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardMicrofone"
-                    android:layout_width="0dp"
-                    android:layout_height="145dp"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="8dp"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="#FFFFFF">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center_vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="🎙️"
-                            android:textSize="30sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:text="Microfone"
-                            android:textColor="#237A45"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Gravação de áudio"
-                            android:textColor="#647568"
-                            android:textSize="11sp" />
-
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="horizontal">
+                <com.google.android.material.card.MaterialCardView android:id="@+id/cardMicrofone" android:layout_width="0dp" android:layout_height="156dp" android:layout_marginEnd="7dp" android:layout_weight="1" app:cardBackgroundColor="@color/eco_surface" app:cardCornerRadius="20dp" app:cardElevation="0dp" app:rippleColor="@color/eco_primary_container" app:strokeColor="@color/eco_outline" app:strokeWidth="1dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="vertical" android:padding="16dp">
+                        <ImageView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_icon_container" android:contentDescription="" android:padding="12dp" android:src="@drawable/ic_microfone" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Microfone" android:textColor="@color/eco_text_primary" android:textSize="16sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Gravação de áudio" android:textColor="@color/eco_text_secondary" android:textSize="12sp" />
                     </LinearLayout>
-
                 </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardGiroscopio"
-                    android:layout_width="0dp"
-                    android:layout_height="145dp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="8dp"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="#FFFFFF">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center_vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="🌀"
-                            android:textSize="30sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:text="Giroscópio"
-                            android:textColor="#237A45"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Movimento em tempo real"
-                            android:textColor="#647568"
-                            android:textSize="11sp" />
-
+                <com.google.android.material.card.MaterialCardView android:id="@+id/cardGiroscopio" android:layout_width="0dp" android:layout_height="156dp" android:layout_marginStart="7dp" android:layout_weight="1" app:cardBackgroundColor="@color/eco_surface" app:cardCornerRadius="20dp" app:cardElevation="0dp" app:rippleColor="@color/eco_primary_container" app:strokeColor="@color/eco_outline" app:strokeWidth="1dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="vertical" android:padding="16dp">
+                        <ImageView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_icon_container" android:contentDescription="" android:padding="12dp" android:src="@drawable/ic_giroscopio" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Giroscópio" android:textColor="@color/eco_text_primary" android:textSize="16sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Movimento em tempo real" android:textColor="@color/eco_text_secondary" android:textSize="12sp" />
                     </LinearLayout>
-
                 </com.google.android.material.card.MaterialCardView>
-
             </LinearLayout>
 
-            <!-- QUARTA LINHA -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="16dp">
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardInternet"
-                    android:layout_width="0dp"
-                    android:layout_height="145dp"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="8dp"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="#FFFFFF">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center_vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="🌐"
-                            android:textSize="30sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:text="Internet"
-                            android:textColor="#237A45"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Dados do GitHub"
-                            android:textColor="#647568"
-                            android:textSize="11sp" />
-
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="horizontal">
+                <com.google.android.material.card.MaterialCardView android:id="@+id/cardInternet" android:layout_width="0dp" android:layout_height="156dp" android:layout_marginEnd="7dp" android:layout_weight="1" app:cardBackgroundColor="@color/eco_surface" app:cardCornerRadius="20dp" app:cardElevation="0dp" app:rippleColor="@color/eco_primary_container" app:strokeColor="@color/eco_outline" app:strokeWidth="1dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="vertical" android:padding="16dp">
+                        <ImageView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_icon_container" android:contentDescription="" android:padding="12dp" android:src="@drawable/ic_internet" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Internet" android:textColor="@color/eco_text_primary" android:textSize="16sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Dados do GitHub" android:textColor="@color/eco_text_secondary" android:textSize="12sp" />
                     </LinearLayout>
-
                 </com.google.android.material.card.MaterialCardView>
-
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1" />
-
+                <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
             </LinearLayout>
 
-            <!-- RODAPÉ -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
-                android:padding="18dp"
+                android:background="@drawable/bg_icon_container"
                 android:gravity="center"
-                android:text="Pequenas ações. Grandes transformações. 🌎"
-                android:textColor="#237A45"
+                android:padding="16dp"
+                android:text="Pequenas ações. Grandes transformações."
+                android:textColor="@color/eco_primary"
                 android:textSize="13sp"
-                android:textStyle="italic"
-                android:background="#E1F0E4"/>
-
+                android:textStyle="italic" />
         </LinearLayout>
-
     </ScrollView>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

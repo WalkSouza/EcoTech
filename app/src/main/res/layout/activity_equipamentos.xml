@@ -1,58 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#F4F8F4"
-    android:padding="20dp">
+    android:background="@color/eco_background"
+    android:orientation="vertical">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Equipamentos"
-        android:textColor="#245C3A"
-        android:textSize="26sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="8dp"/>
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Gerencie os equipamentos recebidos para reutilização e reciclagem."
-        android:textColor="#555555"
-        android:textSize="14sp"
-        android:layout_marginBottom="20dp"/>
-
-    <Button
-        android:id="@+id/btnNovoEquipamento"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="+ Novo equipamento"
-        android:textAllCaps="false"
-        android:backgroundTint="#398653"
-        android:textColor="#FFFFFF"
-        android:layout_marginBottom="16dp"/>
-
-    <TextView
-        android:id="@+id/txtVazio"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Nenhum equipamento cadastrado ainda."
-        android:textColor="#777777"
-        android:textSize="15sp"
-        android:gravity="center"
-        android:padding="24dp"
-        android:visibility="visible"/>
-
-    <ListView
-        android:id="@+id/listViewEquipamentos"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:divider="@android:color/transparent"
-        android:dividerHeight="10dp"
-        android:clipToPadding="false"
-        android:paddingBottom="8dp"/>
+        android:orientation="vertical"
+        android:padding="20dp">
 
+        <TextView
+            style="@style/TextAppearance.EcoTech.ScreenTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Equipamentos" />
+
+        <TextView
+            style="@style/TextAppearance.EcoTech.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="14dp"
+            android:text="Toque para abrir a ficha. Mantenha um item pressionado para excluí-lo. Exemplos aparecem como Demonstração EcoTech." />
+
+        <Button
+            android:id="@+id/btnNovoEquipamento"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="Novo equipamento" />
+
+        <TextView
+            android:id="@+id/txtVazio"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_icon_container"
+            android:drawableTop="@drawable/ic_equipamentos"
+            android:drawablePadding="14dp"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="Nenhum equipamento cadastrado ainda."
+            android:textColor="@color/eco_text_secondary"
+            android:textSize="15sp"
+            android:visibility="visible" />
+
+        <ListView
+            android:id="@+id/listViewEquipamentos"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:divider="@android:color/transparent"
+            android:dividerHeight="10dp"
+            android:paddingBottom="8dp" />
+    </LinearLayout>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/navegacaoPrincipal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/eco_surface"
+        app:itemHorizontalTranslationEnabled="false"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/menu_navegacao_principal" />
 </LinearLayout>

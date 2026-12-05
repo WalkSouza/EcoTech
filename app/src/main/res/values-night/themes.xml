@@ -1,7 +1,23 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.EcoTech" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    <style name="Base.Theme.EcoTech" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/eco_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/eco_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/eco_primary</item>
+        <item name="colorSecondary">@color/eco_secondary</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/eco_surface</item>
+        <item name="colorOnSurface">@color/eco_text_primary</item>
+        <item name="colorSurfaceVariant">@color/eco_surface_muted</item>
+        <item name="colorOnSurfaceVariant">@color/eco_text_secondary</item>
+        <item name="colorOutline">@color/eco_outline</item>
+        <item name="android:colorAccent">@color/eco_secondary</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">@color/eco_background</item>
+        <item name="android:statusBarColor">@color/eco_background</item>
+        <item name="android:navigationBarColor">@color/eco_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="materialButtonStyle">@style/Widget.EcoTech.Button</item>
+        <item name="textInputStyle">@style/Widget.EcoTech.TextInputLayout</item>
     </style>
 </resources>

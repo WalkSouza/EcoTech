@@ -45,6 +45,10 @@ public class EquipamentoAdapter extends ArrayAdapter<Equipamento> {
 
         TextView txtEstado = convertView.findViewById(
                 R.id.txtEstadoEquipamento);
+        TextView txtBadgeDemonstracao = convertView.findViewById(
+                R.id.txtBadgeDemonstracao);
+        android.widget.ImageView imgIlustracao = convertView.findViewById(
+                R.id.imgIlustracaoDemo);
 
         txtNome.setText(equipamento.getNome());
 
@@ -56,6 +60,19 @@ public class EquipamentoAdapter extends ArrayAdapter<Equipamento> {
 
         txtEstado.setText("Estado: "
                 + equipamento.getEstado());
+
+        int ilustracao = DemoEquipamentoVisual.drawable(equipamento);
+        boolean demonstracao = ilustracao != 0;
+        txtBadgeDemonstracao.setVisibility(demonstracao ? View.VISIBLE : View.GONE);
+        imgIlustracao.setVisibility(demonstracao ? View.VISIBLE : View.GONE);
+        if (demonstracao) {
+            imgIlustracao.setImageResource(ilustracao);
+            imgIlustracao.setContentDescription(
+                    "Ilustração de referência para " + equipamento.getNome());
+        } else {
+            imgIlustracao.setImageDrawable(null);
+            imgIlustracao.setContentDescription(null);
+        }
 
         return convertView;
     }

@@ -11,6 +11,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.ecotech.app.R;
 import com.ecotech.app.database.EquipamentoDAO;
 import com.ecotech.app.models.Equipamento;
+import com.ecotech.app.navigation.InternalHeader;
+import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -19,10 +21,10 @@ import java.util.Locale;
 public class CadastroEquipamentoActivity extends AppCompatActivity {
 
     private EditText edtNome;
-    private EditText edtCategoria;
+    private MaterialAutoCompleteTextView edtCategoria;
     private EditText edtDescricao;
     private EditText edtQuantidade;
-    private EditText edtEstado;
+    private MaterialAutoCompleteTextView edtEstado;
 
     private Button btnSalvar;
     private Button btnCancelar;
@@ -49,6 +51,7 @@ public class CadastroEquipamentoActivity extends AppCompatActivity {
         txtTituloCadastro = findViewById(R.id.txtTituloCadastro);
 
         equipamentoDAO = new EquipamentoDAO(this);
+        configurarSeletores();
 
         // Verifica se a tela foi aberta para edição
         if (getIntent().hasExtra("equipamento_id")) {
@@ -61,9 +64,46 @@ public class CadastroEquipamentoActivity extends AppCompatActivity {
             carregarEquipamentoParaEdicao(id);
         }
 
+        InternalHeader.configurar(this, txtTituloCadastro.getText().toString());
+
         btnSalvar.setOnClickListener(v -> salvarEquipamento());
 
         btnCancelar.setOnClickListener(v -> finish());
+    }
+
+    private void configurarSeletores() {
+        configurarSeletor(edtCategoria, new String[]{
+                "Informática", "Telefonia", "Eletrodomésticos",
+                "Áudio e vídeo", "Acessórios e periféricos", "Outros"
+        });
+        configurarSeletor(edtEstado, new String[]{
+                "Novo", "Bom", "Regular", "Danificado", "Inoperante"
+        });
+    }
+
+    private void configurarSeletor(MaterialAutoCompleteTextView campo, String[] opcoes) {
+        campo.setInputType(android.text.InputType.TYPE_NULL);
+        campo.setKeyListener(null);
+        campo.setOnClickListener(v -> campo.showDropDown());
+        campo.setAdapter(new android.widget.ArrayAdapter<>(this,
+                android.R.layout.simple_list_item_1, opcoes));
+    }
+
+    private void incluirValorLegadoSeNecessario(MaterialAutoCompleteTextView campo,
+                                                 String valor, String[] oficiais) {
+        if (valor == null || valor.trim().isEmpty()) return;
+        for (String oficial : oficiais) {
+            if (oficial.equalsIgnoreCase(valor.trim())) {
+                campo.setText(valor, false);
+                return;
+            }
+        }
+        String[] opcoesComLegado = new String[oficiais.length + 1];
+        System.arraycopy(oficiais, 0, opcoesComLegado, 0, oficiais.length);
+        opcoesComLegado[oficiais.length] = valor;
+        campo.setAdapter(new android.widget.ArrayAdapter<>(this,
+                android.R.layout.simple_list_item_1, opcoesComLegado));
+        campo.setText(valor, false);
     }
 
     private void carregarEquipamentoParaEdicao(long id) {
@@ -76,12 +116,17 @@ public class CadastroEquipamentoActivity extends AppCompatActivity {
                 equipamentoEdicao = equipamento;
 
                 edtNome.setText(equipamento.getNome());
-                edtCategoria.setText(equipamento.getCategoria());
+                incluirValorLegadoSeNecessario(edtCategoria, equipamento.getCategoria(), new String[]{
+                        "Informática", "Telefonia", "Eletrodomésticos",
+                        "Áudio e vídeo", "Acessórios e periféricos", "Outros"
+                });
                 edtDescricao.setText(equipamento.getDescricao());
                 edtQuantidade.setText(
                         String.valueOf(equipamento.getQuantidade())
                 );
-                edtEstado.setText(equipamento.getEstado());
+                incluirValorLegadoSeNecessario(edtEstado, equipamento.getEstado(), new String[]{
+                        "Novo", "Bom", "Regular", "Danificado", "Inoperante"
+                });
 
                 txtTituloCadastro.setText("Editar equipamento");
                 btnSalvar.setText("Salvar alterações");

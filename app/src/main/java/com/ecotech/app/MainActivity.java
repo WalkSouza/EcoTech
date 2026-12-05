@@ -3,92 +3,117 @@ package com.ecotech.app;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
-import com.ecotech.app.activities.EquipamentosActivity;
-import com.ecotech.app.activities.FotografiasActivity;
-import com.ecotech.app.activities.LocalizacaoActivity;
-import com.ecotech.app.activities.MicrofoneActivity;
-import com.ecotech.app.activities.GiroscopioActivity;
-import com.ecotech.app.activities.InternetActivity;
+import com.ecotech.app.activities.CadastroEquipamentoActivity;
+import com.ecotech.app.database.EquipamentoDAO;
+import com.ecotech.app.navigation.AreaNavigation;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+
+import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
+
+    private EquipamentoDAO equipamentoDAO;
+    private TextView txtTotal;
+    private TextView txtAguardandoAvaliacao;
+    private TextView txtEmAvaliacao;
+    private TextView txtAguardandoDestinacao;
+    private TextView txtDestinados;
+    private TextView txtSemAtividades;
+    private LinearLayout containerAtividades;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main_dashboard);
 
-        setContentView(R.layout.activity_main);
+        equipamentoDAO = new EquipamentoDAO(this);
+        equipamentoDAO.inserirEquipamentosDemonstracao(this);
+        txtTotal = findViewById(R.id.txtTotalEquipamentos);
+        txtAguardandoAvaliacao = findViewById(R.id.txtAguardandoAvaliacao);
+        txtEmAvaliacao = findViewById(R.id.txtEmAvaliacao);
+        txtAguardandoDestinacao = findViewById(R.id.txtAguardandoDestinacao);
+        txtDestinados = findViewById(R.id.txtDestinados);
+        txtSemAtividades = findViewById(R.id.txtSemAtividades);
+        containerAtividades = findViewById(R.id.containerAtividadesRecentes);
 
-        ViewCompat.setOnApplyWindowInsetsListener(
-                findViewById(R.id.main), (v, insets) -> {
+        findViewById(R.id.btnCadastrarEquipamento).setOnClickListener(v ->
+                startActivity(new Intent(this, CadastroEquipamentoActivity.class)));
+        findViewById(R.id.cardEquipamentos).setOnClickListener(v ->
+                abrirArea(R.id.navEquipamentos));
+        findViewById(R.id.cardDestinacao).setOnClickListener(v ->
+                abrirArea(R.id.navDestinacoes));
 
-                    Insets systemBars = insets.getInsets(
-                            WindowInsetsCompat.Type.systemBars()
-                    );
+        AreaNavigation.configurar(this,
+                findViewById(R.id.navegacaoPrincipal), R.id.navInicio);
+    }
 
-                    v.setPadding(
-                            systemBars.left,
-                            systemBars.top,
-                            systemBars.right,
-                            systemBars.bottom
-                    );
+    private void abrirArea(int itemId) {
+        BottomNavigationView navigation = findViewById(R.id.navegacaoPrincipal);
+        navigation.setSelectedItemId(itemId);
+    }
 
-                    return insets;
-                }
-        );
+    private void atualizarPainel() {
+        if (equipamentoDAO == null) {
+            return;
+        }
+        txtTotal.setText(String.valueOf(equipamentoDAO.contarEquipamentos()));
+        txtAguardandoAvaliacao.setText(String.valueOf(
+                equipamentoDAO.contarEquipamentosPorSituacao(
+                        EquipamentoDAO.SITUACAO_AGUARDANDO_AVALIACAO)));
+        txtEmAvaliacao.setText(String.valueOf(
+                equipamentoDAO.contarEquipamentosPorSituacao(
+                        EquipamentoDAO.SITUACAO_EM_AVALIACAO)));
+        txtAguardandoDestinacao.setText(String.valueOf(
+                equipamentoDAO.contarEquipamentosPorSituacao(
+                        EquipamentoDAO.SITUACAO_AGUARDANDO_DESTINACAO)));
+        txtDestinados.setText(String.valueOf(
+                equipamentoDAO.contarEquipamentosPorSituacao(
+                        EquipamentoDAO.SITUACAO_DESTINADO)));
 
-        // Acessar o gerenciamento de equipamentos
-        findViewById(R.id.cardEquipamentos).setOnClickListener(v -> {
+        ArrayList<String> atividades = equipamentoDAO.listarAtividadesRecentes(5);
+        containerAtividades.removeAllViews();
+        txtSemAtividades.setVisibility(atividades.isEmpty() ? View.VISIBLE : View.GONE);
+        for (int i = 0; i < atividades.size(); i++) {
+            TextView item = new TextView(this);
+            item.setText(atividades.get(i));
+            item.setTextColor(getColor(R.color.eco_text_secondary));
+            item.setTextSize(14);
+            item.setPadding(0, dp(8), 0, dp(8));
+            containerAtividades.addView(item, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT));
+            if (i < atividades.size() - 1) {
+                View divisor = new View(this);
+                divisor.setBackgroundColor(getColor(R.color.eco_outline));
+                containerAtividades.addView(divisor, new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
+            }
+        }
+    }
 
-            Intent intent = new Intent(
-                    MainActivity.this,
-                    EquipamentosActivity.class
-            );
+    private int dp(int value) {
+        return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
+    }
 
-            startActivity(intent);
-        });
+    @Override
+    protected void onResume() {
+        super.onResume();
+        atualizarPainel();
+    }
 
-        findViewById(R.id.cardFotografias).setOnClickListener(v -> {
-            startActivity(new Intent(
-                    MainActivity.this,
-                    FotografiasActivity.class
-            ));
-        });
-
-        findViewById(R.id.cardLocalizacao).setOnClickListener(v -> {
-            startActivity(new Intent(
-                    MainActivity.this,
-                    LocalizacaoActivity.class
-            ));
-        });
-
-        findViewById(R.id.cardMicrofone).setOnClickListener(v -> {
-            startActivity(new Intent(
-                    MainActivity.this,
-                    MicrofoneActivity.class
-            ));
-        });
-
-        findViewById(R.id.cardGiroscopio).setOnClickListener(v -> {
-            startActivity(new Intent(
-                    MainActivity.this,
-                    GiroscopioActivity.class
-            ));
-        });
-
-        findViewById(R.id.cardInternet).setOnClickListener(v -> {
-            startActivity(new Intent(
-                    MainActivity.this,
-                    InternetActivity.class
-            ));
-        });
+    @Override
+    protected void onDestroy() {
+        if (equipamentoDAO != null) {
+            equipamentoDAO.close();
+        }
+        super.onDestroy();
     }
 }

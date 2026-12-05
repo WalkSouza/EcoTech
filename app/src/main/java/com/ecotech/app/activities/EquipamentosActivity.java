@@ -15,6 +15,7 @@ import com.ecotech.app.R;
 import com.ecotech.app.adapters.EquipamentoAdapter;
 import com.ecotech.app.database.EquipamentoDAO;
 import com.ecotech.app.models.Equipamento;
+import com.ecotech.app.navigation.AreaNavigation;
 
 import java.util.ArrayList;
 
@@ -32,6 +33,8 @@ public class EquipamentosActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_equipamentos);
+        AreaNavigation.configurar(this,
+                findViewById(R.id.navegacaoPrincipal), R.id.navEquipamentos);
 
         listViewEquipamentos = findViewById(R.id.listViewEquipamentos);
         txtVazio = findViewById(R.id.txtVazio);
@@ -51,7 +54,7 @@ public class EquipamentosActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        // Toque simples: editar equipamento
+        // Toque simples: abre a ficha; a edição é uma ação da ficha.
         listViewEquipamentos.setOnItemClickListener(
                 (parent, view, position, id) -> {
 
@@ -60,7 +63,7 @@ public class EquipamentosActivity extends AppCompatActivity {
 
                     Intent intent = new Intent(
                             EquipamentosActivity.this,
-                            CadastroEquipamentoActivity.class
+                            DetalhesEquipamentoActivity.class
                     );
 
                     intent.putExtra(
@@ -106,12 +109,16 @@ public class EquipamentosActivity extends AppCompatActivity {
 
     private void confirmarExclusao(Equipamento equipamento) {
 
+        boolean demonstracao = EquipamentoDAO.ehEquipamentoDemonstracao(equipamento);
+        String titulo = demonstracao
+                ? "Excluir item de demonstração" : "Excluir equipamento";
+        String mensagem = demonstracao
+                ? "Deseja remover somente o item de demonstração \"" + equipamento.getNome() + "\"?"
+                : "Deseja realmente excluir o equipamento \"" + equipamento.getNome() + "\"?";
+
         new AlertDialog.Builder(this)
-                .setTitle("Excluir equipamento")
-                .setMessage(
-                        "Deseja realmente excluir o equipamento \""
-                                + equipamento.getNome() + "\"?"
-                )
+                .setTitle(titulo)
+                .setMessage(mensagem)
                 .setPositiveButton("Excluir", (dialog, which) -> {
 
                     int resultado = equipamentoDAO.deletarEquipamento(
