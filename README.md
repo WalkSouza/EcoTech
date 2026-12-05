@@ -55,6 +55,8 @@ A tela inicial apresenta indicadores consultados no banco local:
 - Atividades recentes disponíveis.
 - Acesso ao cadastro, à listagem de equipamentos e às destinações.
 
+Os indicadores incluem os equipamentos de demonstração inseridos no banco local, além dos registros cadastrados pelo usuário.
+
 O aplicativo também organiza a navegação em quatro áreas: **Início**, **Equipamentos**, **Destinações** e **Ferramentas**.
 
 ## ♻️ Equipamentos
@@ -83,13 +85,13 @@ Cada equipamento acompanha uma situação de avaliação independente do tipo de
 3. Aguardando destinação.
 4. Destinado.
 
-Um novo equipamento começa em **Aguardando avaliação**. O aplicativo permite avançar pelas etapas de avaliação e exige um registro de destinação para marcar o equipamento como **Destinado**.
+Um novo equipamento começa em **Aguardando avaliação**. O fluxo permite avançar para **Em avaliação** e depois para **Aguardando destinação**. A tela só permite registrar a destinação quando o equipamento está em **Aguardando destinação**. O registro grava o tipo, as observações e a data; após salvá-lo, a situação passa para **Destinado**. Nesse estado, o fluxo atual não oferece um novo registro de destinação.
 
-Os tipos de destinação são **Reutilização**, **Reparo**, **Reciclagem** e **Descarte adequado**. Cada registro guarda o equipamento associado, o tipo, observações e data; os registros anteriores permanecem disponíveis no histórico.
+Os tipos disponíveis são **Reutilização**, **Reparo**, **Reciclagem** e **Descarte adequado**. A tela consulta e exibe os registros de destinação associados ao equipamento.
 
 ## 📷 Fotografias dos equipamentos
 
-A tela Fotografias abre a câmera do Android, apresenta a imagem capturada e permite associá-la a um equipamento. O caminho do arquivo e os dados da captura são registrados no SQLite, onde as fotografias podem ser consultadas e excluídas. A integração usa a permissão de câmera, `MediaStore` e `FileProvider`.
+A tela Fotografias abre a câmera do Android por `MediaStore.ACTION_IMAGE_CAPTURE` e informa o destino com `MediaStore.EXTRA_OUTPUT`. O resultado é tratado pelo AndroidX Activity Result API; a URI é compartilhada com a câmera por `FileProvider`. A tela exibe a imagem usando `Bitmap`/`BitmapFactory`, salva o arquivo no diretório `Pictures` específico do aplicativo e registra no SQLite seu caminho, data e associação opcional a um equipamento. As fotografias podem ser consultadas e excluídas.
 
 ## 📍 Localização e mapas
 
@@ -107,7 +109,11 @@ A tela Giroscópio verifica se o sensor está disponível e, quando está, apres
 
 A tela Internet consulta a [API pública do repositório EcoTech no GitHub](https://api.github.com/repos/WalkSouza/EcoTech) para apresentar nome, descrição, quantidade de estrelas e forks, data da última atualização e link. A chamada HTTPS é executada fora da thread principal e a resposta JSON é interpretada no aplicativo. Essa API demonstra integração com um serviço online; ela não é uma base de dados sobre reciclagem.
 
-As ferramentas são acessadas pela área **Ferramentas**. A disponibilidade do GPS e do giroscópio depende do dispositivo e de suas configurações. Fotografias e gravações ficam em armazenamento associado ao aplicativo; os registros de metadados relacionados são mantidos no banco local.
+As ferramentas são acessadas pela área **Ferramentas**. A disponibilidade do GPS e do giroscópio depende do dispositivo e de suas configurações.
+
+### Privacidade e armazenamento
+
+Os dados de equipamentos e os metadados de fotos, localizações e áudios são mantidos no SQLite local. As fotos ficam no diretório de imagens específico do aplicativo; os áudios, no armazenamento interno privado do app. A consulta à API do GitHub é separada desses registros. O Manifest mantém a configuração de backup existente (`allowBackup`); esta documentação não altera essa configuração.
 
 ## 🗂️ Organização do projeto
 
@@ -119,10 +125,20 @@ EcoTech/
 │       ├── AndroidManifest.xml
 │       ├── java/com/ecotech/app/
 │       │   ├── MainActivity.java
-│       │   ├── activities/       # Activities listadas abaixo
+│       │   ├── activities/
+│       │   │   ├── CadastroEquipamentoActivity.java
+│       │   │   ├── EquipamentosActivity.java
+│       │   │   ├── DetalhesEquipamentoActivity.java
+│       │   │   ├── DestinacaoActivity.java
+│       │   │   ├── FerramentasActivity.java
+│       │   │   ├── FotografiasActivity.java
+│       │   │   ├── LocalizacaoActivity.java
+│       │   │   ├── MicrofoneActivity.java
+│       │   │   ├── GiroscopioActivity.java
+│       │   │   └── InternetActivity.java
 │       │   ├── adapters/         # EquipamentoAdapter e DemoEquipamentoVisual
 │       │   ├── database/         # EquipamentoDAO
-│       │   ├── models/           # Equipamento, Destinacao e modelos de recursos
+│       │   ├── models/           # Equipamento, Destinacao, Fotografia, LocalizacaoEquipamento e GravacaoAudio
 │       │   └── navigation/       # Navegação entre áreas e cabeçalho interno
 │       └── res/
 │           ├── drawable/         # Ícones e elementos vetoriais
@@ -135,8 +151,6 @@ EcoTech/
 ├── settings.gradle.kts
 └── gradlew / gradlew.bat         # Gradle Wrapper
 ```
-
-**Activities existentes:** `MainActivity`, `CadastroEquipamentoActivity`, `EquipamentosActivity`, `DetalhesEquipamentoActivity`, `DestinacaoActivity`, `FotografiasActivity`, `LocalizacaoActivity`, `MicrofoneActivity`, `GiroscopioActivity`, `InternetActivity` e `FerramentasActivity`.
 
 | Componente | Responsabilidade |
 |---|---|
@@ -161,6 +175,8 @@ O acesso ao SQLite é centralizado em `EquipamentoDAO`, uma implementação base
 | `gravacoes_audio` | Equipamento associado (quando houver), caminho do arquivo e data do registro. |
 
 Fotografias, localizações e áudios podem existir sem associação a um equipamento. A tabela de destinações exige um equipamento associado. Regras no banco restringem as situações e os tipos oficiais e impedem que um equipamento seja marcado como destinado sem um registro de destinação.
+
+Esses registros são locais ao aplicativo. Fotos e áudios são arquivos separados do SQLite; o banco mantém seus caminhos e metadados. A configuração atual do Manifest permite backup do app, conforme descrito em [Privacidade e armazenamento](#privacidade-e-armazenamento).
 
 ## 🛠️ Tecnologias e configuração
 
@@ -222,13 +238,7 @@ O arquivo de configuração local `local.properties` aponta para o Android SDK d
 
 ## 🖼️ Capturas de tela
 
-O repositório ainda não contém capturas das telas do aplicativo. Esta seção está reservada para imagens reais da versão executada; nenhum caminho de imagem foi presumido.
-
-Capturas recomendadas para documentar o fluxo:
-
-| Tela | Captura |
-|---|---|
-| Painel inicial | A incluir após captura no emulador ou dispositivo. |
-| Lista e ficha de equipamento | A incluir após captura no emulador ou dispositivo. |
-| Avaliação e histórico de destinações | A incluir após captura no emulador ou dispositivo. |
-| Ferramentas do dispositivo | A incluir após captura no emulador ou dispositivo. |
+![Painel inicial](app/docs/screenshots/painel-inicial.jpg)
+![Equipamentos](app/docs/screenshots/equipamentos.jpg)
+![Ficha detalhada](app/docs/screenshots/ficha-detalhada.jpg)
+![Ferramentas](app/docs/screenshots/ferramentas.jpg)
